@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Thank You | Nishvora Studios</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #070b12;
+      color: #f5f8ff;
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .thankyou-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 20px;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .thankyou-page::before,
+    .thankyou-page::after {
+      content: "";
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: .22;
+      z-index: -1;
+      animation: glowMove 9s ease-in-out infinite alternate;
+    }
+
+    .thankyou-page::before {
+      background: #2369aa;
+      top: -180px;
+      left: -130px;
+    }
+
+    .thankyou-page::after {
+      background: #164c89;
+      bottom: -200px;
+      right: -130px;
+      animation-delay: 3s;
+    }
+
+    @keyframes glowMove {
+      from { transform: translate(0,0) scale(1); }
+      to { transform: translate(80px,50px) scale(1.2); }
+    }
+
+    .thankyou-card {
+      width: min(720px, 100%);
+      padding: 65px 45px;
+      text-align: center;
+      background: linear-gradient(145deg, rgba(18,31,49,.96), rgba(9,17,29,.96));
+      border: 1px solid rgba(139,188,242,.23);
+      border-radius: 20px;
+      box-shadow: 0 30px 100px rgba(0,0,0,.4);
+      animation: cardEnter .8s ease both;
+      position: relative;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .brand {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      letter-spacing: 2px;
+      font-size: 20px;
+      margin-bottom: 50px;
+    }
+
+    .brand span {
+      color: #8bbcf2;
+    }
+
+    .success-icon {
+      width: 90px;
+      height: 90px;
+      border: 2px solid #8bbcf2;
+      color: #b7d9ff;
+      border-radius: 50%;
+      margin: 0 auto 30px;
+      display: grid;
+      place-items: center;
+      font-size: 43px;
+      box-shadow: 0 0 35px rgba(139,188,242,.2);
+      animation: iconPulse 2s infinite;
+    }
+
+    @keyframes iconPulse {
+      0%, 100% {
+        box-shadow: 0 0 20px rgba(139,188,242,.15);
+      }
+      50% {
+        box-shadow: 0 0 45px rgba(139,188,242,.4);
+      }
+    }
+
+    .eyebrow {
+      color: #8bbcf2;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      margin-bottom: 17px;
+    }
+
+    h1 {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(36px, 6vw, 57px);
+      line-height: 1.1;
+      letter-spacing: -2px;
+      margin: 0 0 20px;
+    }
+
+    h1 span {
+      color: #8bbcf2;
+    }
+
+    .description {
+      color: #aab8c9;
+      max-width: 510px;
+      margin: 0 auto;
+      line-height: 1.9;
+      font-size: 14px;
+    }
+
+    .next-step {
+      background: rgba(139,188,242,.07);
+      border: 1px solid rgba(139,188,242,.15);
+      border-radius: 10px;
+      padding: 20px;
+      margin: 35px 0;
+      text-align: left;
+    }
+
+    .next-step h2 {
+      font-size: 15px;
+      margin: 0 0 9px;
+    }
+
+    .next-step p {
+      color: #aab8c9;
+      font-size: 13px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 23px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: .3s;
+    }
+
+    .btn-primary {
+      color: #07111f;
+      background: linear-gradient(110deg, #8bbcf2, #b7d9ff);
+    }
+
+    .btn-secondary {
+      color: #b7d9ff;
+      border: 1px solid rgba(139,188,242,.45);
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(139,188,242,.16);
+    }
+
+    .footer-note {
+      color: #718198;
+      font-size: 11px;
+      margin-top: 42px;
+    }
+
+    @media(max-width: 550px) {
+      .thankyou-card {
+        padding: 45px 22px;
+      }
+
+      .brand {
+        margin-bottom: 38px;
+      }
+
+      .buttons {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="thankyou-page">
+
+    <section class="thankyou-card">
+
+      <div class="brand">
+        NISHVORA<span>.</span>
+      </div>
+
+      <div class="success-icon">✓</div>
+
+      <div class="eyebrow">ENQUIRY RECEIVED</div>
+
+      <h1>Thank You for <span>Reaching Out.</span></h1>
+
+      <p class="description">
+        Your project enquiry has been submitted successfully.
+        We truly appreciate your interest in Nishvora Studios.
+        Every great creative journey begins with a conversation,
+        and we're excited to hear your story.
+      </p>
+
+      <div class="next-step">
+        <h2>What's Next?</h2>
+        <p>
+          Our team will review your enquiry and get in touch using
+          the contact details you provided. We look forward to
+          discussing your ideas and bringing your vision to life.
+        </p>
+      </div>
+
+      <div class="buttons">
+        <a href="index.html" class="btn btn-primary">
+          Back to Home ↗
+        </a>
+
+        <a href="https://wa.me/919142491129"
+           target="_blank"
+           rel="noopener"
+           class="btn btn-secondary">
+          Chat on WhatsApp ↗
+        </a>
+      </div>
+
+      <div class="footer-note">
+        © <span id="year"></span> Nishvora Studios. All rights reserved.
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
